@@ -1,0 +1,12 @@
+[project]
+name = "verityledger"
+version = "0.1.0"
+description = "An auditable double-entry ledger built on SQLite"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+
+[project.scripts]
+verity = "verityledger.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
