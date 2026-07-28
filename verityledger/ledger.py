@@ -140,7 +140,10 @@ class Ledger:
 
 def parse_amount(value: str) -> int:
     try:
-        decimal = Decimal(value).quantize(Decimal("0.01"))
+        decimal = Decimal(value)
+        if not decimal.is_finite():
+            raise LedgerError("amount must be finite")
+        decimal = decimal.quantize(Decimal("0.01"))
     except InvalidOperation as error:
         raise LedgerError("amount must be numeric") from error
     return int(decimal * 100)

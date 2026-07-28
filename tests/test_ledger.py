@@ -39,6 +39,11 @@ class LedgerTests(unittest.TestCase):
     def test_money_parser_uses_decimal_arithmetic(self):
         self.assertEqual(parse_amount("10.10"), 1010)
 
+    def test_money_parser_rejects_non_finite_values(self):
+        for value in ("NaN", "Infinity", "-Infinity"):
+            with self.subTest(value=value), self.assertRaisesRegex(LedgerError, "finite"):
+                parse_amount(value)
+
 
 if __name__ == "__main__":
     unittest.main()
